@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241024">
+<title>رسالة خاصة ❤️</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;}
+body{
+  min-height:100vh; min-height:100svh;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px 12px; overflow-x:hidden;
+  font-family:Tahoma,Arial,sans-serif; color:#fff;
+  background:#211022;
+  background-image:radial-gradient(circle at 20% 20%,#74305b 0,#32152f 42%,#130d20 100%);
+}
+.card{
+  position:relative; z-index:2; text-align:center;
+  width:100%; max-width:440px; padding:34px 22px;
+  border:1px solid rgba(255,255,255,.22); border-radius:26px;
+  background:rgba(255,255,255,.10);
+  box-shadow:0 20px 70px rgba(0,0,0,.38);
+}
+h1{font-size:clamp(26px,7vw,40px);line-height:1.4;margin:0 0 12px}
+p{font-size:17px;line-height:1.8;color:#ffe5f0;margin:8px 0}
+input{display:block;width:100%;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;text-align:center;font-size:20px;outline:none;margin-top:12px}
+input::placeholder{color:#f4c7d8}
+button{border:0;border-radius:999px;padding:15px 25px;margin-top:14px;font-size:18px;font-weight:bold;color:#fff;background:linear-gradient(135deg,#ff477e,#d71960);box-shadow:0 8px 25px rgba(255,71,126,.4);cursor:pointer}
+button:active{transform:scale(.97)}
+#message,#quizMessage{min-height:34px;margin-top:18px;font-size:20px;font-weight:bold;color:#ffd6e5}
+.hidden{display:none!important}
+.heart{position:fixed;z-index:5;pointer-events:none;top:50%;left:50%;font-size:25px;animation:burst 1.8s cubic-bezier(.12,.7,.25,1) forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart{animation:none;display:none}}
+</style>
+</head>
+<body>
+<main class="card" id="loveCard">
+  <h1>محمد فلفل بيحبك يا رودينا ❤️</h1>
+  <p>في مفاجأة صغيرة مستنياكي… جاهزة؟ 💗</p>
+  <button id="startBtn" type="button">ابدئي المفاجأة ❤️</button>
+  <div id="message" aria-live="polite"></div>
+</main>
+<main class="card hidden" id="quizCard">
+  <h1>سؤال صغير ليكي 💗</h1>
+  <p>اختبار سريع… تاريخ ميلاد محمد كام؟ 🎂</p>
+  <input id="answer" type="text" inputmode="numeric" placeholder="اكتبي التاريخ: يوم/شهر" autocomplete="off" aria-label="تاريخ ميلاد محمد">
+  <button id="checkBtn" type="button">تأكيد الإجابة ❤️</button>
+  <div id="quizMessage" role="status" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+  const answer=document.getElementById('answer');
+  const quizMessage=document.getElementById('quizMessage');
+  const quizCard=document.getElementById('quizCard');
+  const loveCard=document.getElementById('loveCard');
+  const startBtn=document.getElementById('startBtn');
+  startBtn.addEventListener('click',function(){
+    loveCard.classList.add('hidden');
+    quizCard.classList.remove('hidden');
+    answer.focus();
+  });
+  function checkAnswer(){
+    const normalized=answer.value.trim().replace(/[\s.\-]/g,'/').replace(/\/{2,}/g,'/');
+    if(normalized==='29/10'){
+      quizMessage.textContent='بحبك ❤️';
+      burstHearts(35);
+      window.setTimeout(function(){
+        quizCard.classList.add('hidden');
+        loveCard.classList.remove('hidden');
+        loveCard.querySelector('p').textContent='وجودك بيخلّي الدنيا أحلى ❤️';
+        startBtn.classList.add('hidden');
+      },1400);
+    }else{
+      quizMessage.textContent='حاولي تاني يا رودينا 💗';
+    }
+  }
+  document.getElementById('checkBtn').addEventListener('click',checkAnswer);
+  answer.addEventListener('keydown',function(e){if(e.key==='Enter')checkAnswer();});
+  function burstHearts(count){
+    const hearts=['❤️','💗','💖','💕','💘','💝','🌹'];
+    for(let i=0;i<count;i++){
+      const el=document.createElement('span');
+      el.className='heart';el.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+      const angle=Math.random()*Math.PI*2;
+      const distance=90+Math.random()*Math.max(window.innerWidth,window.innerHeight)*.55;
+      el.style.setProperty('--x',Math.cos(angle)*distance+'px');
+      el.style.setProperty('--y',Math.sin(angle)*distance+'px');
+      el.style.setProperty('--s',(.7+Math.random()*1.3).toFixed(2));
+      el.style.setProperty('--r',(Math.random()*500-250)+'deg');
+      document.body.appendChild(el);
+      window.setTimeout(function(){el.remove();},1900);
+    }
+  }
+})();
+</script>
+</body>
+</html>
